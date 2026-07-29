@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fiji Campus Bus & Weather Dashboard</title>
+
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, #4facfe, #00c6fb);
+      margin: 0;
+      padding: 20px;
+      color: #333;
+    }
+
+    h1 {
+      text-align: center;
+      color: white;
+    }
+
+    .dashboard {
+      max-width: 700px;
+      margin: 30px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .section {
+      margin-bottom: 25px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 18px;
+      background: #0077cc;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background: #005fa3;
+    }
+
+    .result {
+      margin-top: 15px;
+      padding: 12px;
+      background: #eef7ff;
+      border-left: 5px solid #0077cc;
+      border-radius: 6px;
+      font-weight: bold;
+    }
+
+    .weather-box {
+      background: #f4f9ff;
+      border: 2px solid #4facfe;
+      border-radius: 10px;
+      padding: 15px;
+    }
+
+    .weather-box h2 {
+      margin-top: 0;
+      color: #0077cc;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Fiji Campus Bus & Weather Dashboard</h1>
+
+<div class="dashboard">
+
+  <div class="section">
+    <label for="budget">
+      Enter your bus fare budget (FJD):
+    </label>
+
+    <input
+      type="number"
+      id="budget"
+      placeholder="Example: 10"
+      min="0"
+      step="0.01"
+    >
+
+    <button onclick="calculateRides()">
+      Calculate Bus Rides
+    </button>
+
+    <div id="rideResult" class="result">
+      Enter your budget and click the button.
+    </div>
+  </div>
+
+  <div class="weather-box">
+    <h2>Today's Weather - Suva</h2>
+
+    <p><strong>Condition:</strong> Partly Cloudy 🌤️</p>
+    <p><strong>Temperature:</strong> 28°C</p>
+    <p><strong>Humidity:</strong> 78%</p>
+    <p><strong>Forecast:</strong> Warm with a chance of afternoon showers.</p>
+  </div>
+
+</div>
+
+<script>
+function calculateRides() {
+
+  // Read the input value
+  const budgetInput = document.getElementById("budget").value.trim();
+  const budget = parseFloat(budgetInput);
+
+  const output = document.getElementById("rideResult");
+
+  // Validate input
+  if (budgetInput === "" || isNaN(budget) || budget <= 0) {
+    output.style.color = "red";
+    output.style.background = "#ffe6e6";
+    output.style.borderLeft = "5px solid red";
+    output.innerHTML = "Please enter a valid positive dollar amount.";
+    return;
+  }
+
+  // Restore normal result styling
+  output.style.color = "#333";
+  output.style.background = "#eef7ff";
+  output.style.borderLeft = "5px solid #0077cc";
+
+  // Cost per ride
+  const farePerRide = 1.50;
+
+  // Calculate rides
+  const rides = Math.floor(budget / farePerRide);
+
+  // Calculate remaining balance
+  const remaining = (budget - rides * farePerRide).toFixed(2);
+
+  // Display result
+  output.innerHTML =
+    `With FJD ${budget.toFixed(2)}, you can afford <strong>${rides}</strong> bus ride(s). ` +
+    `Remaining balance: <strong>FJD ${remaining}</strong>.`;
+}
+</script>
+
+</body>
+</html>
